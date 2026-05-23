@@ -1,0 +1,6 @@
+# Never upload these
+.env
+__pycache__/
+*.pyc
+instance/
+venv/
