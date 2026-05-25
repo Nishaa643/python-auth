@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 from dotenv import load_dotenv
 from models import db
 from routes.auth_routes import auth_bp
@@ -18,12 +18,16 @@ app.register_blueprint(auth_bp, url_prefix='/api/auth')
 
 with app.app_context():
     db.create_all()
-    print('Database tables ready')
+    print('✅ Database tables ready')
 
 @app.route('/')
 def index():
-    return {'message': 'Auth API is running'}
+    return {'message': '✅ Auth API is running'}
+
+@app.errorhandler(429)
+def ratelimit_handler(e):
+    return jsonify({'message': 'Too many requests. Please slow down and try again later.'}), 429
 
 if __name__ == '__main__':
-    print('Server running at http://localhost:5000')
+    print('🚀 Server running at http://localhost:5000')
     app.run(debug=True, port=5000)

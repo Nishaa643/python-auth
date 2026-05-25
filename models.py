@@ -19,6 +19,8 @@ class User(db.Model):
 
     reset_password_token = db.Column(db.String(100), nullable=True)
     reset_password_expiry = db.Column(db.DateTime, nullable=True)
+    refresh_token = db.Column(db.String(200), nullable=True)
+    refresh_token_expiry = db.Column(db.DateTime, nullable=True)
 
     def set_password(self, password: str):
         hashed = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
