@@ -112,7 +112,7 @@ def forgot_password():
         user.reset_password_token = reset_token
         user.reset_password_expiry = datetime.utcnow() + timedelta(hours=1)
         db.session.commit()
-        reset_url = f"{BASE_URL}/api/auth/reset-password?token={reset_token}&email={email}"
+        reset_url = f"{BASE_URL}/reset-password?token={reset_token}&email={email}"
         send_email(to=email, subject='Reset your password', html=f'<div style="font-family:Arial,sans-serif;max-width:500px;margin:auto;"><h2>Password Reset</h2><p>Click below to reset your password. Expires in 1 hour.</p><a href="{reset_url}" style="display:inline-block;padding:12px 24px;background:#DC2626;color:white;text-decoration:none;border-radius:6px;">Reset Password</a></div>')
     return jsonify({'message': 'If that email is registered, a reset link has been sent.'})
 
